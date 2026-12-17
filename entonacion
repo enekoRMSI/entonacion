@@ -1,0 +1,1066 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entonar y Cantar - Práctica de Afinación (1.º de ESO)</title>
+<style>
+  :root {
+    --bg-page: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-staff: #fffefb;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-card: #e2e8f0;
+    --slate-dark: #334155;
+    --slate-mid: #475569;
+    --gold: #d4a338;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --ref-color: #0f766e;
+    --ref-hover: #115e59;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --warning: #d97706;
+    --warning-bg: #fffbeb;
+    --error: #dc2626;
+    --error-bg: #fef2f2;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Header a ancho completo en gris marengo */
+  header {
+    background: linear-gradient(135deg, var(--slate-dark) 0%, var(--slate-mid) 100%);
+    color: #ffffff;
+    border-bottom: 4px solid var(--gold);
+    margin-bottom: 22px;
+    box-shadow: 0 4px 12px rgba(51, 65, 85, 0.14);
+  }
+
+  .header-top {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 26px 24px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .title-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .app-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(212, 163, 56, 0.16);
+    border: 1.5px solid rgba(212, 163, 56, 0.65);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f6d87a;
+    flex-shrink: 0;
+  }
+
+  .header-kicker {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    color: #f3d06b;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    font-weight: 400;
+    margin-top: 3px;
+  }
+
+  .container {
+    max-width: 1240px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 16px 32px;
+    flex: 1;
+  }
+
+  /* Barra flotante de controles */
+  .sub-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-card);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+
+  .ref-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 9px 15px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    user-select: none;
+    font-family: inherit;
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-ref {
+    background: var(--ref-color);
+    color: white;
+  }
+  .btn-ref:hover:not(:disabled) {
+    background: var(--ref-hover);
+  }
+
+  .btn-secondary {
+    background: #f8fafc;
+    color: #334155;
+    border-color: #cbd5e1;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+  }
+
+  .btn-mic-active {
+    background: var(--error);
+    color: white;
+  }
+  .btn-mic-active:hover:not(:disabled) {
+    background: #b91c1c;
+  }
+
+  .btn-listen {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: 1px solid #059669;
+  }
+  .btn-listen:hover:not(:disabled) {
+    background: linear-gradient(135deg, #059669, #047857);
+  }
+
+  .score-badge {
+    font-weight: 700;
+    font-size: 0.92rem;
+    background: #eff6ff;
+    color: var(--primary);
+    padding: 7px 15px;
+    border-radius: 20px;
+    border: 1px solid #bfdbfe;
+  }
+
+  .instructions-box {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 14px 20px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border-card);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .alert-box {
+    display: none;
+    background: var(--error-bg);
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-radius: var(--radius-md);
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+  }
+
+  /* Tarjeta principal del pentagrama */
+  .card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-card);
+    border-radius: var(--radius-lg);
+    padding: 18px 22px 24px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 20px;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #1e293b;
+  }
+
+  .piece-pill {
+    display: none;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 14px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+  }
+
+  .piece-pill.visible {
+    display: inline-flex;
+  }
+
+  .staff-wrapper {
+    width: 100%;
+    background: var(--bg-staff);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+
+  svg.staff {
+    width: 100%;
+    min-width: 680px;
+    height: 175px;
+    display: block;
+    user-select: none;
+  }
+
+  .note-target {
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .note-target:hover {
+    opacity: 0.8;
+  }
+
+  /* Panel del afinador en tiempo real */
+  .tuner-panel {
+    background: #f8fafc;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+  }
+
+  .tuner-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .target-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .target-note-badge {
+    background: #eff6ff;
+    color: var(--primary);
+    border: 1.5px solid #bfdbfe;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+
+  .tuner-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .tuner-meter-wrap {
+    margin: 12px 0 10px;
+  }
+
+  .tuner-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .tuner-track {
+    position: relative;
+    height: 22px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .tuner-safe-zone {
+    position: absolute;
+    left: 42%;
+    width: 16%;
+    top: 0;
+    bottom: 0;
+    background: rgba(22, 163, 74, 0.25);
+    border-left: 2px solid var(--success);
+    border-right: 2px solid var(--success);
+  }
+
+  .tuner-center-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--success);
+    transform: translateX(-50%);
+  }
+
+  .tuner-needle {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    width: 14px;
+    border-radius: 999px;
+    background: var(--slate-dark);
+    left: 50%;
+    transform: translateX(-50%);
+    transition: left 0.08s linear, background-color 0.15s ease;
+    opacity: 0.25;
+  }
+
+  .tuner-needle.active {
+    opacity: 1;
+  }
+
+  .tuner-needle.in-tune {
+    background: var(--success);
+  }
+
+  .tuner-needle.off {
+    background: var(--warning);
+  }
+
+  .tuner-needle.far {
+    background: var(--error);
+  }
+
+  .tuner-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .detected-readout {
+    color: var(--text-main);
+  }
+
+  .feedback-text {
+    color: var(--text-muted);
+  }
+  .feedback-text.ok { color: var(--success); }
+  .feedback-text.warn { color: var(--warning); }
+  .feedback-text.err { color: var(--error); }
+
+  /* Barra de sostenimiento de la nota */
+  .hold-bar-wrap {
+    margin-top: 12px;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .hold-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--success);
+    transition: width 0.06s linear;
+  }
+
+  .complete-banner {
+    display: none;
+    margin-top: 16px;
+    background: var(--success-bg);
+    border: 1.5px solid #86efac;
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .complete-banner.visible {
+    display: flex;
+  }
+
+  @media (max-width: 768px) {
+    .header-top { padding: 18px 16px; }
+    h1 { font-size: 1.35rem; }
+    .sub-bar { padding: 12px 16px; flex-direction: column; align-items: flex-start; }
+    .tuner-top { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header a ancho completo en gris marengo -->
+  <header>
+    <div class="header-top">
+      <div class="title-group">
+        <div class="app-icon">
+          <svg width="26" height="40" viewBox="8 10 32 104" aria-hidden="true">
+            <path d="M 17.5 106 C 15 106 13 104 13 101.5 C 13 99 15 97 17.5 97 C 19 97 20.3 97.8 20.8 99 C 21 91 21 78 21 68 C 19 66 14.5 61 14.5 51 C 14.5 39 20 28 23.5 18 C 24.8 14 26.5 11 27.8 11 C 29 11 29.8 13 29 16 C 26.5 26 23.2 38 23.2 49 C 23.2 55.5 26 61 28.2 64.5 C 32 69 36.5 73.5 36.5 80 C 36.5 88 29 94 20.5 89 C 16.5 86.5 14 82 14 77 C 14 70 19.5 64.5 26.5 66.5 C 31 67.5 33.5 72 32 76.5 C 30.5 79.5 27.5 81 25 79 C 23.2 78 22.5 75.5 23.8 74 C 24.5 72.8 26 73.2 26.5 74 C 25.2 75.8 29.5 77.2 30 73 C 30.5 69.5 27 67 24 67 C 18 67 15.5 72.5 15.5 77 C 15.5 82 18.5 86.5 22.5 88 C 29 90.5 34.5 86 34.5 80 C 34.5 74.5 30.5 70.5 27.5 66.5 C 24.5 63 22.5 58 22.5 50 C 22.5 41 25.5 29 27.5 20 C 26.5 24 24.5 34 24.5 44 C 24.5 56 22.5 64 22.5 68 C 22.5 78 22.5 91 22.2 99.5 C 23.2 101.5 24.5 104 24.5 106 C 24.5 109 21.5 112 17.5 112 C 13.5 112 10.5 108.5 10.5 104 C 10.5 100.5 13 97 16.5 97" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <div class="header-kicker">Lenguaje Musical · Ejercicio 3</div>
+          <h1>Entonar y cantar en el pentagrama</h1>
+          <div class="subtitle">Práctica de afinación y entonación en clave de Sol • 1.º de ESO</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Barra flotante -->
+    <div class="sub-bar">
+      <div class="ref-group">
+        <button class="btn btn-ref" onclick="playReference('C4')">Referencia: Do4</button>
+        <button class="btn btn-ref" onclick="playReference('A4')">Diapasón: La 440</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span class="score-badge" id="progressBadge">Entonadas: 0 / 8</span>
+        <button class="btn btn-secondary" onclick="newMelody()">Nueva melodía</button>
+      </div>
+    </div>
+
+    <div class="instructions-box">
+      <strong>Instrucciones:</strong> Pulsa sobre la nota resaltada (o en <strong>Escuchar nota</strong>) para oír su altura, activa el micrófono y cántala manteniendo la afinación un instante hasta que se llene la barra verde. Se acepta <strong>cualquier octava</strong> para adaptarse a todas las voces.
+    </div>
+
+    <div class="alert-box" id="micErrorBox"></div>
+
+    <!-- Tarjeta principal -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="card-title">Melodía actual (clave de Sol)</span>
+          <span class="piece-pill" id="pieceTitlePill"></span>
+        </div>
+        <button class="btn btn-listen" id="btnPlayFull" onclick="playFullMelody()" disabled>
+          Escuchar melodía entera
+        </button>
+      </div>
+
+      <div class="staff-wrapper">
+        <svg class="staff" id="staffSVG" viewBox="0 0 760 175"></svg>
+      </div>
+
+      <!-- Afinador visual -->
+      <div class="tuner-panel">
+        <div class="tuner-top">
+          <div class="target-info">
+            <span style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600;">Nota a cantar:</span>
+            <span class="target-note-badge" id="targetNoteBadge">Mi4</span>
+          </div>
+          <div class="tuner-actions">
+            <button class="btn btn-secondary" id="btnPlayCurrent" onclick="playCurrentNote()">
+              Escuchar nota
+            </button>
+            <button class="btn btn-primary" id="btnToggleMic" onclick="toggleMic()">
+              Activar micrófono
+            </button>
+          </div>
+        </div>
+
+        <div class="tuner-meter-wrap">
+          <div class="tuner-labels">
+            <span>Demasiado grave (sube la voz ↑)</span>
+            <span>Afinado</span>
+            <span>Demasiado agudo (baja la voz ↓)</span>
+          </div>
+          <div class="tuner-track">
+            <div class="tuner-safe-zone"></div>
+            <div class="tuner-center-line"></div>
+            <div class="tuner-needle" id="tunerNeedle"></div>
+          </div>
+        </div>
+
+        <div class="tuner-status-row">
+          <span class="detected-readout" id="detectedNote">Tu voz: —</span>
+          <span class="feedback-text" id="feedbackText">Activa el micrófono y canta la nota resaltada en azul.</span>
+        </div>
+
+        <div class="hold-bar-wrap" title="Mantén la nota afinada hasta llenar la barra">
+          <div class="hold-bar-fill" id="holdBarFill"></div>
+        </div>
+      </div>
+
+      <div class="complete-banner" id="completeBanner">
+        <div>
+          <strong style="color:#065f46; font-size:1.02rem;">¡Melodía completada!</strong>
+          <div style="font-size:0.88rem; color:#047857;" id="completeSubtitle">Has entonado correctamente toda la secuencia.</div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-listen" onclick="playFullMelody()">Escuchar melodía entera</button>
+          <button class="btn btn-primary" onclick="newMelody()">Siguiente melodía</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PIE DE PÁGINA (FOOTER) -->
+  <footer class="bg-white border-t border-slate-200 mt-auto w-full" style="margin-top: 28px; border-top: 1px solid #e2e8f0; width: 100%;">
+    <p style="text-align: center; color: #999999; font-size: 12px; font-family: sans-serif; padding: 12px 0;">
+      © <span id="copyright-year">2026</span> Iñaki Fernández y Gabriel López. Licencia 
+      <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="license noopener noreferrer" style="color: inherit;">
+        CC BY-NC-ND 4.0
+      </a>.
+    </p>
+  </footer>
+
+<script>
+  const NOTE_MAP = {
+    C4: { name: 'Do4', pitchClass: 0, step: 0, freq: 261.63 },
+    D4: { name: 'Re4', pitchClass: 2, step: 1, freq: 293.66 },
+    E4: { name: 'Mi4', pitchClass: 4, step: 2, freq: 329.63 },
+    F4: { name: 'Fa4', pitchClass: 5, step: 3, freq: 349.23 },
+    G4: { name: 'Sol4', pitchClass: 7, step: 4, freq: 392.00 },
+    A4: { name: 'La4', pitchClass: 9, step: 5, freq: 440.00 },
+    B4: { name: 'Si4', pitchClass: 11, step: 6, freq: 493.88 },
+    C5: { name: 'Do5', pitchClass: 0, step: 7, freq: 523.25 },
+    D5: { name: 'Re5', pitchClass: 2, step: 8, freq: 587.33 },
+    E5: { name: 'Mi5', pitchClass: 4, step: 9, freq: 659.25 },
+    F5: { name: 'Fa5', pitchClass: 5, step: 10, freq: 698.46 },
+    G5: { name: 'Sol5', pitchClass: 7, step: 11, freq: 783.99 }
+  };
+
+  const CHROMATIC_NAMES = ['Do', 'Do♯', 'Re', 'Re♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'];
+
+  const MELODIES = [
+    { title: 'Himno de la Alegría (Beethoven)', notes: ['E4', 'E4', 'F4', 'G4', 'G4', 'F4', 'E4', 'D4'] },
+    { title: 'Estrellita / Twinkle Twinkle (Mozart)', notes: ['C4', 'C4', 'G4', 'G4', 'A4', 'A4', 'G4'] },
+    { title: 'Frère Jacques / Campanero (Popular)', notes: ['C4', 'D4', 'E4', 'C4', 'C4', 'D4', 'E4', 'C4'] },
+    { title: 'Cumpleaños feliz (Popular)', notes: ['C4', 'C4', 'D4', 'C4', 'F4', 'E4'] },
+    { title: 'La Cucaracha (Popular mexicana)', notes: ['C4', 'C4', 'C4', 'F4', 'A4', 'C4', 'C4', 'C4'] },
+    { title: 'Bella Ciao (Popular italiana)', notes: ['E4', 'A4', 'B4', 'C5', 'A4', 'E4', 'A4', 'B4'] },
+    { title: 'Noche de Paz (Franz Gruber)', notes: ['G4', 'A4', 'G4', 'E4', 'G4', 'A4', 'G4', 'E4'] },
+    { title: 'Cuando los santos vienen marchando', notes: ['C4', 'E4', 'F4', 'G4', 'C4', 'E4', 'F4', 'G4'] }
+  ];
+
+  let lastMelodyIdx = -1;
+  let currentMelody = null;
+  let currentIndex = 0;
+  let completed = false;
+  let playingFull = false;
+
+  // Audio playback
+  let audioCtx = null;
+
+  // Mic / pitch detection
+  let micStream = null;
+  let analyser = null;
+  let micSource = null;
+  let micActive = false;
+  let rafId = null;
+  let timeBuffer = null;
+  let holdStartTime = null;
+  const HOLD_REQUIRED_MS = 500;
+  const TOLERANCE_CENTS = 40;
+  let lastAdvanceTime = 0;
+
+  function ensureAudioCtx() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playTone(freq, delay = 0, duration = 0.65) {
+    ensureAudioCtx();
+    const now = audioCtx.currentTime + delay;
+
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const subGain = audioCtx.createGain();
+
+    osc1.type = 'triangle';
+    osc2.type = 'sine';
+    osc1.frequency.setValueAtTime(freq, now);
+    osc2.frequency.setValueAtTime(freq * 2, now);
+    subGain.gain.setValueAtTime(0.12, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.32, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    osc1.connect(gain);
+    osc2.connect(subGain);
+    subGain.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + duration + 0.05);
+    osc2.stop(now + duration + 0.05);
+  }
+
+  function playReference(noteId) {
+    if (NOTE_MAP[noteId]) playTone(NOTE_MAP[noteId].freq, 0, 0.85);
+  }
+
+  function playCurrentNote() {
+    if (!currentMelody || completed) return;
+    const note = NOTE_MAP[currentMelody.notes[currentIndex]];
+    if (note) playTone(note.freq, 0, 0.8);
+  }
+
+  function playNoteAt(idx) {
+    const note = NOTE_MAP[currentMelody.notes[idx]];
+    if (note) playTone(note.freq, 0, 0.75);
+  }
+
+  function playFullMelody() {
+    if (!currentMelody || playingFull) return;
+    playingFull = true;
+    const btn = document.getElementById('btnPlayFull');
+    btn.disabled = true;
+
+    currentMelody.notes.forEach((id, i) => {
+      const note = NOTE_MAP[id];
+      setTimeout(() => {
+        playTone(note.freq, 0, 0.48);
+        renderStaff(i);
+      }, i * 440);
+    });
+
+    setTimeout(() => {
+      playingFull = false;
+      btn.disabled = !completed;
+      renderStaff(-1);
+    }, currentMelody.notes.length * 440 + 300);
+  }
+
+  function stepToY(step) {
+    return 126 - (step * 7.5);
+  }
+
+  function renderStaff(highlightIdx = -1) {
+    const svg = document.getElementById('staffSVG');
+    const lineSteps = [2, 4, 6, 8, 10];
+    let html = '';
+
+    // Líneas del pentagrama
+    lineSteps.forEach(s => {
+      const y = stepToY(s);
+      html += `<line x1="25" y1="${y}" x2="735" y2="${y}" stroke="#334155" stroke-width="1.5" />`;
+    });
+
+    // Barras laterales
+    html += `<line x1="25" y1="${stepToY(10)}" x2="25" y2="${stepToY(2)}" stroke="#334155" stroke-width="2.2" />`;
+    html += `<line x1="735" y1="${stepToY(10)}" x2="735" y2="${stepToY(2)}" stroke="#334155" stroke-width="2.2" />`;
+
+    // Clave de Sol en SVG vectorial
+    html += `
+      <g transform="translate(28, 8) scale(1.22)">
+        <path d="M 17.5 106 C 15 106 13 104 13 101.5 C 13 99 15 97 17.5 97 C 19 97 20.3 97.8 20.8 99 C 21 91 21 78 21 68 C 19 66 14.5 61 14.5 51 C 14.5 39 20 28 23.5 18 C 24.8 14 26.5 11 27.8 11 C 29 11 29.8 13 29 16 C 26.5 26 23.2 38 23.2 49 C 23.2 55.5 26 61 28.2 64.5 C 32 69 36.5 73.5 36.5 80 C 36.5 88 29 94 20.5 89 C 16.5 86.5 14 82 14 77 C 14 70 19.5 64.5 26.5 66.5 C 31 67.5 33.5 72 32 76.5 C 30.5 79.5 27.5 81 25 79 C 23.2 78 22.5 75.5 23.8 74 C 24.5 72.8 26 73.2 26.5 74 C 25.2 75.8 29.5 77.2 30 73 C 30.5 69.5 27 67 24 67 C 18 67 15.5 72.5 15.5 77 C 15.5 82 18.5 86.5 22.5 88 C 29 90.5 34.5 86 34.5 80 C 34.5 74.5 30.5 70.5 27.5 66.5 C 24.5 63 22.5 58 22.5 50 C 22.5 41 25.5 29 27.5 20 C 26.5 24 24.5 34 24.5 44 C 24.5 56 22.5 64 22.5 68 C 22.5 78 22.5 91 22.2 99.5 C 23.2 101.5 24.5 104 24.5 106 C 24.5 109 21.5 112 17.5 112 C 13.5 112 10.5 108.5 10.5 104 C 10.5 100.5 13 97 16.5 97" fill="#1e293b" />
+        <path d="M 27 20 C 23.5 30 19.5 42 19.5 50 C 19.5 56 22 60 23.5 62 C 24.5 54 26 40 28 26 Z" fill="#fffefb" />
+      </g>
+    `;
+
+    const total = currentMelody.notes.length;
+    const startX = 125;
+    const endX = 695;
+    const gap = total > 1 ? (endX - startX) / (total - 1) : 0;
+
+    currentMelody.notes.forEach((id, i) => {
+      const note = NOTE_MAP[id];
+      const cx = startX + i * gap;
+      const cy = stepToY(note.step);
+
+      let color = '#64748b';
+      if (highlightIdx === i) {
+        color = '#4f46e5';
+      } else if (i < currentIndex || completed) {
+        color = '#16a34a';
+      } else if (i === currentIndex) {
+        color = '#2563eb';
+      }
+
+      const ledger = note.step === 0
+        ? `<line x1="${cx - 17}" y1="${cy}" x2="${cx + 17}" y2="${cy}" stroke="${color}" stroke-width="2" />`
+        : '';
+
+      const stemX = note.step < 6 ? cx + 9 : cx - 9;
+      const stemY2 = note.step < 6 ? cy - 36 : cy + 36;
+
+      const halo = (i === currentIndex && !completed && highlightIdx === -1) || highlightIdx === i
+        ? `<circle cx="${cx}" cy="${cy}" r="18" fill="${highlightIdx === i ? '#4f46e5' : '#2563eb'}" opacity="0.14" />`
+        : '';
+
+      html += `
+        <g class="note-target" onclick="playNoteAt(${i})" title="Haz clic para escuchar ${note.name}">
+          ${halo}
+          ${ledger}
+          <ellipse cx="${cx}" cy="${cy}" rx="10" ry="7.2" transform="rotate(-15 ${cx} ${cy})" fill="${color}" />
+          <line x1="${stemX}" y1="${cy}" x2="${stemX}" y2="${stemY2}" stroke="${color}" stroke-width="2.2" />
+          <text x="${cx}" y="158" font-size="12" font-weight="700" text-anchor="middle" fill="${color}">${note.name.replace(/[0-9]/g, '')}</text>
+        </g>
+      `;
+    });
+
+    svg.innerHTML = html;
+  }
+
+  function newMelody() {
+    let idx;
+    do {
+      idx = Math.floor(Math.random() * MELODIES.length);
+    } while (idx === lastMelodyIdx && MELODIES.length > 1);
+    lastMelodyIdx = idx;
+
+    currentMelody = MELODIES[idx];
+    currentIndex = 0;
+    completed = false;
+    holdStartTime = null;
+
+    document.getElementById('pieceTitlePill').classList.remove('visible');
+    document.getElementById('pieceTitlePill').textContent = '';
+    document.getElementById('completeBanner').classList.remove('visible');
+    document.getElementById('btnPlayFull').disabled = true;
+    document.getElementById('btnPlayCurrent').disabled = false;
+    document.getElementById('holdBarFill').style.width = '0%';
+    document.getElementById('tunerNeedle').className = 'tuner-needle';
+    document.getElementById('tunerNeedle').style.left = '50%';
+    document.getElementById('detectedNote').textContent = 'Tu voz: —';
+    document.getElementById('feedbackText').className = 'feedback-text';
+    document.getElementById('feedbackText').textContent = micActive
+      ? 'Canta la nota resaltada en azul.'
+      : 'Activa el micrófono y canta la nota resaltada en azul.';
+
+    updateUI();
+  }
+
+  function updateUI() {
+    const total = currentMelody.notes.length;
+    document.getElementById('progressBadge').textContent = `Entonadas: ${completed ? total : currentIndex} / ${total}`;
+
+    if (completed) {
+      document.getElementById('targetNoteBadge').textContent = '¡Completado!';
+      document.getElementById('btnPlayFull').disabled = false;
+      document.getElementById('btnPlayCurrent').disabled = true;
+      document.getElementById('pieceTitlePill').textContent = currentMelody.title;
+      document.getElementById('pieceTitlePill').classList.add('visible');
+      document.getElementById('completeSubtitle').textContent = `Has entonado «${currentMelody.title}».`;
+      document.getElementById('completeBanner').classList.add('visible');
+    } else {
+      const target = NOTE_MAP[currentMelody.notes[currentIndex]];
+      document.getElementById('targetNoteBadge').textContent = target.name;
+    }
+
+    renderStaff();
+  }
+
+  // Micrófono y detección de frecuencia por autocorrelación
+  async function toggleMic() {
+    const errBox = document.getElementById('micErrorBox');
+    errBox.style.display = 'none';
+
+    if (micActive) {
+      stopMic();
+      return;
+    }
+
+    try {
+      ensureAudioCtx();
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: false
+        }
+      });
+
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 2048;
+      timeBuffer = new Float32Array(analyser.fftSize);
+
+      micSource = audioCtx.createMediaStreamSource(micStream);
+      micSource.connect(analyser);
+
+      micActive = true;
+      const btn = document.getElementById('btnToggleMic');
+      btn.textContent = 'Desactivar micrófono';
+      btn.classList.remove('btn-primary');
+      btn.classList.add('btn-mic-active');
+
+      document.getElementById('feedbackText').textContent = 'Escuchando… canta la nota resaltada.';
+      detectLoop();
+    } catch (err) {
+      errBox.style.display = 'block';
+      errBox.innerHTML = '<strong>No se pudo acceder al micrófono.</strong> Comprueba que has dado permiso al navegador. Si estás viendo esta página incrustada dentro de Google Sites, ábrela en una pestaña independiente para que el navegador permita usar el micrófono.';
+    }
+  }
+
+  function stopMic() {
+    micActive = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    if (micStream) {
+      micStream.getTracks().forEach(t => t.stop());
+      micStream = null;
+    }
+    if (micSource) {
+      micSource.disconnect();
+      micSource = null;
+    }
+    holdStartTime = null;
+    document.getElementById('holdBarFill').style.width = '0%';
+    document.getElementById('tunerNeedle').className = 'tuner-needle';
+    document.getElementById('detectedNote').textContent = 'Tu voz: —';
+    const btn = document.getElementById('btnToggleMic');
+    btn.textContent = 'Activar micrófono';
+    btn.classList.remove('btn-mic-active');
+    btn.classList.add('btn-primary');
+  }
+
+  function autoCorrelate(buffer, sampleRate) {
+    let size = buffer.length;
+    let rms = 0;
+    for (let i = 0; i < size; i++) {
+      rms += buffer[i] * buffer[i];
+    }
+    rms = Math.sqrt(rms / size);
+    if (rms < 0.015) return -1;
+
+    let r1 = 0, r2 = size - 1, thres = 0.2;
+    for (let i = 0; i < size / 2; i++) {
+      if (Math.abs(buffer[i]) < thres) { r1 = i; break; }
+    }
+    for (let i = 1; i < size / 2; i++) {
+      if (Math.abs(buffer[size - i]) < thres) { r2 = size - i; break; }
+    }
+
+    buffer = buffer.slice(r1, r2);
+    size = buffer.length;
+    if (size < 16) return -1;
+
+    const c = new Array(size).fill(0);
+    for (let i = 0; i < size; i++) {
+      for (let j = 0; j < size - i; j++) {
+        c[i] += buffer[j] * buffer[j + i];
+      }
+    }
+
+    let d = 0;
+    while (d < size - 1 && c[d] > c[d + 1]) d++;
+
+    let maxval = -1, maxpos = -1;
+    for (let i = d; i < size; i++) {
+      if (c[i] > maxval) {
+        maxval = c[i];
+        maxpos = i;
+      }
+    }
+    if (maxpos <= 0) return -1;
+
+    let T0 = maxpos;
+    if (T0 > 0 && T0 < size - 1) {
+      const x1 = c[T0 - 1], x2 = c[T0], x3 = c[T0 + 1];
+      const a = (x1 + x3 - 2 * x2) / 2;
+      const b = (x3 - x1) / 2;
+      if (a) T0 = T0 - b / (2 * a);
+    }
+
+    const freq = sampleRate / T0;
+    if (freq < 75 || freq > 1100) return -1;
+    return freq;
+  }
+
+  function detectLoop() {
+    if (!micActive) return;
+
+    analyser.getFloatTimeDomainData(timeBuffer);
+    const freq = autoCorrelate(timeBuffer, audioCtx.sampleRate);
+
+    const needle = document.getElementById('tunerNeedle');
+    const detectedEl = document.getElementById('detectedNote');
+    const feedbackEl = document.getElementById('feedbackText');
+    const holdBar = document.getElementById('holdBarFill');
+
+    if (freq === -1 || completed || playingFull) {
+      needle.classList.remove('active');
+      if (!completed && !playingFull) {
+        holdStartTime = null;
+        holdBar.style.width = '0%';
+      }
+      rafId = requestAnimationFrame(detectLoop);
+      return;
+    }
+
+    const midiFloat = 69 + 12 * Math.log2(freq / 440);
+    const nearestMidi = Math.round(midiFloat);
+    const pitchClass = ((nearestMidi % 12) + 12) % 12;
+    const detectedName = CHROMATIC_NAMES[pitchClass];
+    detectedEl.textContent = `Tu voz: ${detectedName} (${Math.round(freq)} Hz)`;
+
+    // Comparación independiente de la octava
+    const target = NOTE_MAP[currentMelody.notes[currentIndex]];
+    let diffSemitones = midiFloat - (60 + target.pitchClass);
+    // Llevar la diferencia a la octava más cercana [-6, +6]
+    diffSemitones = ((diffSemitones + 6) % 12 + 12) % 12 - 6;
+    const cents = diffSemitones * 100;
+
+    // Posición de la aguja (-200..+200 cents mapeados al ancho)
+    const clampedCents = Math.max(-200, Math.min(200, cents));
+    const leftPct = 50 + (clampedCents / 200) * 46;
+    needle.style.left = `${leftPct}%`;
+    needle.classList.add('active');
+
+    const absCents = Math.abs(cents);
+    if (absCents <= TOLERANCE_CENTS) {
+      needle.className = 'tuner-needle active in-tune';
+      feedbackEl.className = 'feedback-text ok';
+      feedbackEl.textContent = '¡Afinado! Mantén la nota un instante…';
+
+      if (holdStartTime === null) {
+        holdStartTime = performance.now();
+      }
+      const elapsed = performance.now() - holdStartTime;
+      const pct = Math.min(100, (elapsed / HOLD_REQUIRED_MS) * 100);
+      holdBar.style.width = `${pct}%`;
+
+      if (elapsed >= HOLD_REQUIRED_MS && performance.now() - lastAdvanceTime > 700) {
+        lastAdvanceTime = performance.now();
+        holdStartTime = null;
+        holdBar.style.width = '0%';
+        advanceNote();
+      }
+    } else {
+      holdStartTime = null;
+      holdBar.style.width = '0%';
+
+      if (absCents <= 120) {
+        needle.className = 'tuner-needle active off';
+        feedbackEl.className = 'feedback-text warn';
+        feedbackEl.textContent = cents < 0
+          ? 'Un poco grave: sube ligeramente la voz ↑'
+          : 'Un poco agudo: baja ligeramente la voz ↓';
+      } else {
+        needle.className = 'tuner-needle active far';
+        feedbackEl.className = 'feedback-text err';
+        feedbackEl.textContent = cents < 0
+          ? `Demasiado grave (cantas ${detectedName}): sube más ↑`
+          : `Demasiado agudo (cantas ${detectedName}): baja más ↓`;
+      }
+    }
+
+    rafId = requestAnimationFrame(detectLoop);
+  }
+
+  function advanceNote() {
+    currentIndex++;
+    if (currentIndex >= currentMelody.notes.length) {
+      completed = true;
+      updateUI();
+      document.getElementById('feedbackText').className = 'feedback-text ok';
+      document.getElementById('feedbackText').textContent = '¡Excelente! Pulsa «Escuchar melodía entera» para oírla.';
+      setTimeout(() => playFullMelody(), 450);
+    } else {
+      updateUI();
+      setTimeout(() => playCurrentNote(), 250);
+    }
+  }
+
+  document.getElementById('copyright-year').textContent = new Date().getFullYear();
+  newMelody();
+</script>
+</body>
+</html>
